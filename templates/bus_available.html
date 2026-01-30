@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>{% extends "passenger/passenger_profile.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row">
+
+    {% for i in data %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow h-100">
+
+        <!-- Bus Image -->
+        <img src="{{ i.document.url }}"
+             class="card-img-top"
+             height="200"
+             style="object-fit: cover;">
+
+        <div class="card-body">
+          <h5 class="card-title">{{ i.name }}</h5>
+
+          <p class="card-text">
+            <strong>Bus No:</strong> {{ i.bus_no }} <br>
+            <strong>Specification:</strong> {{ i.specification }} <br>
+            <strong>Route:</strong> {{ i.root }}<br>
+               <strong>Conditions:</strong> {{ i.Air_Conditioning}}
+          </p>
+        </div>
+         <a href=" "class="btn btn-danger">AVAILABLE TRIP
+          </a>
+
+        <!-- Optional Footer -->
+
+
+      </div>
+    </div>
+
+    {% empty %}
+    <div class="col-12 text-center text-muted">
+      <h5>No buses available</h5>
+    </div>
+
+    {% endfor %}
+
+  </div>
+</div>
+{% endblock %}

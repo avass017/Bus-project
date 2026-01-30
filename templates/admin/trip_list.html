@@ -1,0 +1,42 @@
+
+{% extends "admin/adminbase.html" %}
+
+{%load crispy_forms_tags %}
+{% block content %}
+<table class="table table-bordered table-striped">
+    <thead class="dark">
+        <tr>
+            <th>Slno</th>
+            <th>date</th>
+            <th>Departure time</th>
+            <th>Arrival time</th>
+            <th>Charge</th>
+             <th>Route</th>
+            <th>Seat count</th>
+
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for i in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.departure_time }}</td>
+            <td>{{ i.arrival_time }}</td>
+            <td>{{ i.charge }}</td>
+             <td>{{ i.route }}</td>
+            <td>{{ i.seat_count }}</td>
+
+           <td><a href="{% url 'trip_remove' i.id %}"><button type="button" class="btn btn-secondary">Remove</button></a></td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="7" class="text-center">No trip found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+
+{% extends "admin/adminbase.html" %}
+
+{%load crispy_forms_tags %}
+{% block content %}
+<table class="table table-bordered table-striped">
+    <thead class="dark">
+       <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Bus_no</th>
+      <th scope="col">Specifiacation</th>
+      <th scope="col">Root</th>
+      <th scope="col">Profile edit</th>
+        <th>Profile Delete</th>
+ <th></th>
+
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for i in data %}
+        <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ i.name }}</td>
+      <td>{{ i.bus_no }}</td>
+      <td>{{i.specification}}</td>
+      <td>{{i.root}}</td>
+        <td><a href="{% url 'bus_update' i.id %}" class="btn btn-outline-info">EDIT</a></td>
+            <td><a href="{% url 'bus_delete' i.id %}" class="btn btn-outline-danger">DELETE</a>
+
+      <td><img src="{{i.document.url}}" height="100px" width="100px"></td>
+
+
+    </tr>
+    {% empty %}
+        <tr>
+            <td colspan="7" class="text-center">No owners found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

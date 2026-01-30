@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<style>
+
+    body {
+  margin: 0;
+  padding: 0;
+
+
+}
+
+#login .container #login-row #login-column #login-box {
+  margin-top:00px;
+  margin-left: 420px;
+  max-width: 400px;
+  height: 300px;
+
+
+
+}
+
+#login .container #login-row #login-column #login-box #login-form {
+  padding: 0px;
+
+}
+#login .container #login-row #login-column #login-box #login-form #register-link {
+  margin-top:-85px;
+}
+</style>
+</head>
+
+
+<!------ Include the above in your HEAD tag ---------->
+<body>
+
+<div class="d-flex justify-content-center align-items-center" style="height:100vh;">
+
+    <div class="card p-4" style="width:400px; border-radius:15px;">
+
+
+        {% for message in messages %}
+        {% if message %}
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+        {% endif %}
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <h4 class="text-center mb-4">Login</h4>
+
+            <div class="form-group">
+                <label style="color:black;">Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label style="color:black;">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-outline-danger btn-block">
+                Login
+            </button>
+
+            <hr>
+
+            <div class="text-center">
+                <a href="{% url 'owr_add' %}">Owner Register</a>
+                <span>|</span>
+                <a href="{% url 'ps_add' %}">Passenger Register</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+
+
+</html>

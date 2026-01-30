@@ -1,0 +1,28 @@
+{% extends "passenger/passenger.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+      Confirm Booking
+    </div>
+
+    <div class="card-body">
+      <p><strong>Date:</strong> {{ trip.date }}</p>
+      <p><strong>Route:</strong> {{ trip.route }}</p>
+
+
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-warning w-30">
+           Book Ticket
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

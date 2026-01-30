@@ -1,0 +1,47 @@
+{% extends "passenger/passenger.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3 class="mb-4"> My Tickets</h3>
+
+ <div class="row">
+
+
+    {% for i in data %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow h-100 border-light">
+
+        <div class="card-header bg-dark text-white">
+          <h2> Bus {{ i.trip.trip_details.bus_no }}</h2>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a href="{% url 'ticket_cancel' i.id %}" class="btn btn-outline-danger">cancel</a>
+            </div></div>
+
+
+        <div class="card-body">
+          <p><strong>Date:</strong> {{ i.trip_details.date }}</p>
+          <p><strong>Route:</strong> {{ i.trip_details.route }}</p>
+          <p><strong>Departure:</strong> {{ i.trip_details.departure_time }}</p>
+          <p><strong>Arrival:</strong> {{ i.trip_details.arrival_time }}</p>
+          <p><strong>Charge:</strong> ₹{{ i.trip_details.charge }}</p>
+          <p><strong>Ticket Count:</strong> {{ i.ticket }}</p>
+        </div>
+
+        <div class="card-footer text-center">
+             <span class="btn btn-success btn-sm w-100">Confirmed</span>
+        </div>
+        </div>
+      </form>
+
+    </div>
+
+    {% empty %}
+    <div class="col-12 text-center text-muted">
+      <h5>No tickets booked yet</h5>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}
